@@ -1,0 +1,18 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+    {# 页面顶部链接:点击返回当前主题的详情页 #}
+    <p><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a></p>
+
+    {# 页面标题 #}
+    <p>Add a new entry:</p>
+
+    {# 提交地址带上 topic_id,视图据此把新条目关联到对应主题 #}
+    <form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
+        {# 防止 CSRF 攻击的安全令牌,POST 表单必须有 #}
+        {% csrf_token %}
+        {# 渲染 EntryForm 的字段(正文多行文本域) #}
+        {{ form.as_div }}
+        <button name="submit">Add entry</button>
+    </form>
+{% endblock content %}

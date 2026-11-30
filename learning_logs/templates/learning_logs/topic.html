@@ -1,0 +1,34 @@
+{% extends 'learning_logs/base.html' %}
+{# 继承 base.html，获得通用导航栏结构 #}
+{% block page_header %}
+    <h1>{{ topic.text }}</h1>
+{% endblock page_header %}
+
+{% block content %}
+
+    {# 显示当前话题的名称 #}
+    <p>Topic:{{ topic.text }}</p>
+
+    <p>Entries:</p>
+    {# 该话题下的所有条目列表 #}
+    <P>
+     <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+    </P>
+    <ul>
+        {% for entry in entries %}
+            <div class="card mb-3">
+            <!-- 包含时间戳和编辑链接的标题 -->
+            <h4 class="card-header">
+                {{ entry.date_added | date:'M d, Y H:i' }}
+                <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
+                edit entry</a></small>
+            </h4>
+            <!-- 包含条目文本的正文 -->
+            <div class="card-body">{{ entry.text | linebreaks }}</div>
+        </div>
+        {% empty %}
+            {# 如果该话题没有任何条目，显示提示信息 #}
+            <p>There are no entries for this topic yet.</p>
+        {% endfor %}
+    </ul>
+{% endblock content %}

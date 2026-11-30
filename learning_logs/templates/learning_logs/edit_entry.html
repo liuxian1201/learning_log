@@ -1,0 +1,18 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+    {# 页面顶部链接:返回该条目所属主题的详情页 #}
+    <p><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a></p>
+
+    {# 页面标题 #}
+    <p>Edit entry:</p>
+
+    {# 提交到 edit_entry 视图;视图会用条目现有内容预填表单 #}
+    <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+        {# 防止 CSRF 攻击的安全令牌,POST 表单必须有 #}
+        {% csrf_token %}
+        {# 渲染 EntryForm;编辑时会自动带入已保存的正文 #}
+        {{ form.as_div }}
+        <button name="submit">Save changes</button>
+    </form>
+{% endblock content %}

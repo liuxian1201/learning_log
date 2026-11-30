@@ -1,0 +1,15 @@
+{% extends "learning_logs/base.html" %}
+
+{% block content %}
+    {# 页面标题 #}
+    <p>Add a new topic:</p>
+
+    {# action 指向处理提交的视图;method="post" 表示用 POST 方式发送表单数据 #}
+    <form action="{% url 'learning_logs:new_topic' %}" method="post">
+        {# 安全令牌:缺少它,Django 会拒绝这个 POST 请求并返回 403 #}
+        {% csrf_token %}
+        {# 渲染 TopicForm 的全部字段(由 Topic 模型自动生成) #}
+        {{ form.as_div }}
+        <button name="submit">Add topic</button>
+    </form>
+{% endblock content %}
