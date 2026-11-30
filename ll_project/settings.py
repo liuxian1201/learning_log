@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_simple_deploy',
+
 ]
 
 # 中间件:按列表顺序依次处理每个请求,返回响应时再逆序处理
