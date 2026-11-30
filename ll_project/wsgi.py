@@ -1,19 +1,21 @@
-"""
-WSGI config for ll_project project.
-
-把项目暴露为 WSGI 应用,供 Gunicorn、uWSGI 等生产服务器调用;
-模块级变量 application 就是服务器要加载的入口。
-
-For more information on this file, see
-https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/
-"""
-
 import os
+from pathlib import Path
 
-from django.core.wsgi import get_wsgi_application
+from dotenv import load_dotenv
 
-# 指定项目使用的 settings 模块
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'll_project.settings')
+# Set the project directory explicitly for PythonAnywhere
+# The WSGI file lives in /var/www/, not in the project directory
+project_dir = Path.home() / "learning_log"
 
-# 创建 WSGI 应用对象,交给 Web 服务器调用
+# Ensure the project directory is in the PYTHONPATH
+if str(project_dir) not in os.sys.path:
+    os.sys.path.insert(0, str(project_dir))
+
+# Load deployed environment variables from the project's .env file
+load_dotenv(project_dir / ".env")
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "ll_project.settings")
+
+from django.core.wsgi import get_wsgi_application  # noqa E402
+
 application = get_wsgi_application()
